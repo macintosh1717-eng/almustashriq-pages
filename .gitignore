@@ -1,0 +1,21 @@
+# ملفات سرية — ما ترتفع أبداً
+.env
+.env.*
+*.key
+*.pem
+credentials*.json
+
+# ملفات النظام
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# ملفات البرمجة المؤقتة
+node_modules/
+__pycache__/
+*.log
+
+# مخرجات الفيديو الكبيرة
+out/
+renders/
+*.mov
