@@ -917,7 +917,14 @@
     body.parentNode.insertBefore(el("aside", { id: "mst-cta" }, '<b>ابدأ العناية بشعرك مع زيت الحشيش الأفغاني الأصلي ماركة خمس نجوم</b><span>كورس 3 شهور معه هدية: عبوتين شامبو وفرشاة من الخيزران الطبيعي. وشحن مجاني لكل مناطق المملكة.</span><p><a class="mst-b1" href="' + O + '/زيت-الحشيش-الأفغاني-الأصلي-ماركة-خمس-نجوم/c560975134">اختر كورسك</a><a class="mst-b2" href="https://wa.me/966569494943" target="_blank" rel="noopener">استشارة مجانية واتساب</a></p>'), body.nextSibling);
   }
 
-  function run() { [reviews, topbar, footer, cta].forEach(function (f) { try { f(); } catch (e) {} }); }
+  /* 5) أسماء واضحة للروابط اللي بدون نص (قارئ الشاشة وقوقل) */
+  function names() {
+    D.querySelectorAll("a.kig-pl:not([aria-label])").forEach(function (a) { a.setAttribute("aria-label", "منشور المستشرق على إنستقرام"); });
+    D.querySelectorAll('a[aria-label="Banner fixed banner"]').forEach(function (a) { a.setAttribute("aria-label", "تاريخ شركة المستشرق"); });
+    D.querySelectorAll('.store-footer a[href*="t.me/"]').forEach(function (a) { [].forEach.call(a.querySelectorAll("*"), function (n) { if (!n.children.length && /t\.me\//.test(n.textContent)) n.textContent = "تيليجرام المستشرق"; }); });
+  }
+
+  function run() { [reviews, topbar, footer, cta, names].forEach(function (f) { try { f(); } catch (e) {} }); }
   run();
   D.addEventListener("DOMContentLoaded", run);
   window.addEventListener("load", run);

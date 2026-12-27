@@ -48,3 +48,27 @@
 #mst-cta a{display:inline-block;border-radius:12px;padding:11px 24px;font-weight:800;text-decoration:none!important;font-size:15px}
 #mst-cta .mst-b1{background:#0e5b37;color:#fff!important}
 #mst-cta .mst-b2{background:#fff;color:#0e5b37!important;border:1px solid #0e5b37}
+/* 8) فيديو إنستقرام العائم (تطبيق إنستاكارت): كان يغطي عرض 500 ريال وصور المنتج في اللابتوب والآيباد، فيظهر في الشاشات الواسعة فقط */
+@media (max-width:1599px){#kig-fv{display:none!important}}
+@media (max-width:1023px){#kig-fb{display:none!important}}
+/* 9) الرئيسية: مكان محجوز لواجهة «عهدنا لكم» قبل ما يحملها الجافاسكربت، عشان ما ينط البنر لتحت (CLS في الكمبيوتر كان 0.88). لو انحذفت الواجهة احذف هذا الجزء */
+body.index main:not(:has(#mst-hero))::before{content:"";display:block;height:700px}
+@media (min-width:430px){body.index main:not(:has(#mst-hero))::before{height:638px}}
+@media (min-width:600px){body.index main:not(:has(#mst-hero))::before{height:596px}}
+@media (min-width:768px){body.index main:not(:has(#mst-hero))::before{height:685px}}
+@media (min-width:1024px){body.index main:not(:has(#mst-hero))::before{height:461px}}
+/* 10) صفحة المنتج: السعر والشحن والتقسيط قبل فيديوهات السوشيال، ومكان محجوز لتابي وتمارا */
+.product-single__info{display:flex;flex-direction:column}
+.product-single__info>*{max-width:100%}
+.product-single__info>#kig-pm{order:1;margin-top:14px}
+.product-single__info salla-installment{display:block;min-height:248px}
+/* 11) صورة المنتج في الكمبيوتر والآيباد: كانت مقصوصة من الجنبين (يبان 61% منها بس) */
+@media (min-width:768px){
+.product-single__info salla-installment{min-height:202px}
+.product-single__main-media{height:560px!important}
+.product-single__slide-image{object-fit:contain!important;background:#fff}
+}
+/* 12) خلاصة إنستقرام: صفين في الرئيسية (كانت 18 منشور)، ومخفية في صفحة المنتج لأن فيديوهات السوشيال موجودة فوق وروابطها تطلع العميل من الشراء */
+body.product-single #kig-wr{display:none!important}
+body.index #kig-wr .kig-pst:nth-child(n+9){display:none!important}
+@media (max-width:767px){body.index #kig-wr .kig-pst:nth-child(n+7){display:none!important}}
