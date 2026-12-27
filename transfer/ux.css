@@ -51,12 +51,8 @@
 /* 8) فيديو إنستقرام العائم (تطبيق إنستاكارت): كان يغطي عرض 500 ريال وصور المنتج في اللابتوب والآيباد، فيظهر في الشاشات الواسعة فقط */
 @media (max-width:1599px){#kig-fv{display:none!important}}
 @media (max-width:1023px){#kig-fb{display:none!important}}
-/* 9) الرئيسية: مكان محجوز لواجهة «عهدنا لكم» قبل ما يحملها الجافاسكربت، عشان ما ينط البنر لتحت (CLS في الكمبيوتر كان 0.88). لو انحذفت الواجهة احذف هذا الجزء */
-body.index main:not(:has(#mst-hero))::before{content:"";display:block;height:700px}
-@media (min-width:430px){body.index main:not(:has(#mst-hero))::before{height:638px}}
-@media (min-width:600px){body.index main:not(:has(#mst-hero))::before{height:596px}}
-@media (min-width:768px){body.index main:not(:has(#mst-hero))::before{height:685px}}
-@media (min-width:1024px){body.index main:not(:has(#mst-hero))::before{height:461px}}
+/* 9) الرئيسية في الكمبيوتر: مكان محجوز لواجهة «عهدنا لكم» قبل ما يحملها الجافاسكربت، عشان ما ينط البنر لتحت (CLS كان 0.88 وصار 0.007). في الجوال ما نحجز، لأن البنر لازم يظهر أول (LCP). لو انحذفت الواجهة احذف هذا الجزء */
+@media (min-width:1024px){body.index main:not(:has(#mst-hero))::before{content:"";display:block;height:461px}}
 /* 10) صفحة المنتج: السعر والشحن والتقسيط قبل فيديوهات السوشيال، ومكان محجوز لتابي وتمارا */
 .product-single__info{display:flex;flex-direction:column}
 .product-single__info>*{max-width:100%}
